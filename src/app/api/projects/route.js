@@ -1,4 +1,4 @@
-import { databaseCollections, dbConnect } from "../../../lib/dbConnect";
+import { databaseCollections, dbConnect } from "@/lib/dbConnect";
 
 export async function GET() {
   try {
@@ -18,7 +18,7 @@ export async function GET() {
     return Response.json(cleanData, { status: 200 });
   } catch (error) {
     return Response.json(
-      { sucess: false, message: error.message },
+      { success: false, message: error.message },
       { status: 500 }
     );
   }
@@ -44,7 +44,7 @@ export async function POST(req) {
     );
   } catch (error) {
     return Response.json(
-      { sucess: false, message: error.message },
+      { success: false, message: error.message },
       { status: 500 }
     );
   }

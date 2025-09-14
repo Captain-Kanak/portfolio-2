@@ -3,9 +3,9 @@
 import Link from "next/link";
 import React, { useState } from "react";
 import Logo from "@/components/Logo";
-import { IoEyeOutline } from "react-icons/io5";
 import { usePathname } from "next/navigation";
 import { FiMenu, FiX } from "react-icons/fi";
+import ResumeButton from "@/components/ResumeButton";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -18,18 +18,16 @@ export default function Navbar() {
   ];
 
   const links = navItems.map((item) => {
-    const isActive =
-      pathname === item.href ||
-      (item.href !== "/" && pathname.startsWith(item.href));
+    const isActive = pathname === item.href;
 
     return (
       <li key={item.href}>
         <Link
           href={item.href}
-          className={`relative block text-lg font-medium tracking-wide px-3 py-2 transition-colors duration-300 after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:transition-all after:duration-300 ${
+          className={`text-xl font-semibold p-2 transition-all duration-300 ${
             isActive
-              ? "text-primary after:w-full after:bg-primary"
-              : "text-gray-300 hover:text-primary after:w-0 hover:after:w-full after:bg-primary"
+              ? "text-indigo-400 border-b-2"
+              : "text-gray-300 hover:text-indigo-500 hover:border-b-2"
           }`}
         >
           {item.label}
@@ -39,26 +37,17 @@ export default function Navbar() {
   });
 
   return (
-    <nav className="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-gray-700">
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
+    <nav className="bg-gradient-to-r from-gray-900 via-gray-700 to-gray-900 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-gray-700">
+      <div className="max-w-7xl mx-auto flex items-center justify-between px-4 lg:px-0 py-3">
         {/* Left - Logo */}
-        <div className="flex items-center gap-2">
-          <Logo />
-        </div>
+        <Logo />
 
         {/* Desktop Links */}
         <ul className="hidden lg:flex items-center gap-4">{links}</ul>
 
         {/* Right - Resume Button */}
-        <div className="hidden lg:flex">
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-base font-semibold text-white shadow-lg hover:scale-[1.02] transform transition gap-2"
-          >
-            <IoEyeOutline size={20} /> Resume
-          </a>
+        <div className="hidden lg:block">
+          <ResumeButton />
         </div>
 
         {/* Mobile Menu Button */}
@@ -73,17 +62,7 @@ export default function Navbar() {
       {/* Mobile Dropdown */}
       {mobileOpen && (
         <div className="lg:hidden bg-gray-900/95 backdrop-blur-md border-t border-gray-700 shadow-lg">
-          <ul className="flex flex-col gap-2 px-4 py-3">{links}</ul>
-          <div className="px-4 pb-4">
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-base font-semibold text-white shadow-lg hover:scale-[1.02] transform transition gap-2"
-            >
-              <IoEyeOutline size={20} /> Resume
-            </a>
-          </div>
+          <ul className="flex flex-col items-center gap-3 p-2">{links}</ul>
         </div>
       )}
     </nav>
